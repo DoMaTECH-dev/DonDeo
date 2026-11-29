@@ -55,7 +55,9 @@ function renderAppointments() {
     const heading = document.createElement("strong");
     const date = new Date(`${appointment.date}T12:00:00`);
     heading.textContent = `${appointment.service} — ${date.toLocaleDateString("pt-BR")} às ${appointment.time}`;
-    item.append(heading);
+    const details = document.createElement("p");
+    details.textContent = `Nome: ${appointment.name}`;
+    item.append(heading, details);
     bookingList.append(item);
   });
 }
