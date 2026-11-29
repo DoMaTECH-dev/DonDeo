@@ -60,9 +60,23 @@ function renderAppointments() {
       `Serviço: ${appointment.service}`,
       `Data: ${date.toLocaleDateString("pt-BR")}`,
       `Horário: ${appointment.time}`,
-      `WhatsApp: ${appointment.phone}`,
     ].join(" · ");
-    item.append(heading, details);
+    const contact = document.createElement("p");
+    const phone = String(appointment.phone).replace(/\D/g, "");
+    contact.append(`WhatsApp: ${appointment.phone}`);
+
+    if (phone.length >= 8 && phone.length <= 15) {
+      const internationalPhone = phone.startsWith("55") ? phone : `55${phone}`;
+      const whatsappLink = document.createElement("a");
+      whatsappLink.className = "booking-whatsapp-link";
+      whatsappLink.href = `https://wa.me/${internationalPhone}`;
+      whatsappLink.target = "_blank";
+      whatsappLink.rel = "noopener noreferrer";
+      whatsappLink.textContent = " · Chamar no WhatsApp";
+      contact.append(whatsappLink);
+    }
+
+    item.append(heading, details, contact);
     bookingList.append(item);
   });
 }
