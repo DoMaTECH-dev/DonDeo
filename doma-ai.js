@@ -54,7 +54,7 @@ function renderAppointments() {
     item.className = "booking-entry";
     const heading = document.createElement("strong");
     const date = new Date(`${appointment.date}T12:00:00`);
-    heading.textContent = `Pessoa atendida: ${appointment.name}`;
+    heading.textContent = `Atendimento para: ${appointment.name}`;
     const details = document.createElement("p");
     details.textContent = [
       `Serviço: ${appointment.service}`,
