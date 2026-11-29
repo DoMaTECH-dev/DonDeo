@@ -56,7 +56,7 @@ function renderAppointments() {
     const date = new Date(`${appointment.date}T12:00:00`);
     heading.textContent = `${appointment.service} — ${date.toLocaleDateString("pt-BR")} às ${appointment.time}`;
     const details = document.createElement("p");
-    details.textContent = `Nome: ${appointment.name}`;
+    details.textContent = `Nome: ${appointment.name} · WhatsApp: ${appointment.phone}`;
     item.append(heading, details);
     bookingList.append(item);
   });
@@ -99,6 +99,7 @@ bookingForm.addEventListener("submit", (event) => {
   const formData = new FormData(bookingForm);
   const appointment = {
     name: String(formData.get("name")).trim(),
+    phone: String(formData.get("phone")).trim(),
     service: String(formData.get("service")),
     date: String(formData.get("date")),
     time: String(formData.get("time")),
