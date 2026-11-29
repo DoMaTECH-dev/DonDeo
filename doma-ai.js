@@ -54,9 +54,14 @@ function renderAppointments() {
     item.className = "booking-entry";
     const heading = document.createElement("strong");
     const date = new Date(`${appointment.date}T12:00:00`);
-    heading.textContent = `${appointment.service} — ${date.toLocaleDateString("pt-BR")} às ${appointment.time}`;
+    heading.textContent = appointment.name;
     const details = document.createElement("p");
-    details.textContent = `Nome: ${appointment.name} · WhatsApp: ${appointment.phone}`;
+    details.textContent = [
+      `Serviço: ${appointment.service}`,
+      `Data: ${date.toLocaleDateString("pt-BR")}`,
+      `Horário: ${appointment.time}`,
+      `WhatsApp: ${appointment.phone}`,
+    ].join(" · ");
     item.append(heading, details);
     bookingList.append(item);
   });
